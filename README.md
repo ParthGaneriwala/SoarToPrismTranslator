@@ -8,6 +8,14 @@ This project provides a tool for translating cognitive models written in the [So
 
 ---
 
+## Branches
+
+- `main` and `dtmc`: single agent Soar to DTMC translation, as described in the NASA Formal Methods 2026 paper *Formal Analysis of Stochastic Cognitive Models: A Translation Framework from Soar to PRISM*. `dtmc` is a copy of `main` kept under a descriptive name.
+- [`multiagent-pta`](https://github.com/ParthGaneriwala/SoarToPrismTranslator/tree/multiagent-pta): multiagent Soar to probabilistic timed automata (PTA) translation, with the Railroad Crossing and Attention case studies.
+- [`pta-translation`](https://github.com/ParthGaneriwala/SoarToPrismTranslator/tree/pta-translation): single agent Soar to PTA translation (work in progress).
+
+---
+
 ## Motivation
 
 The purpose of this translator is to enable:
