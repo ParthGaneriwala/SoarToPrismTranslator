@@ -1,5 +1,5 @@
 """
-Sim_train_gate — live SML harness for the parameterised Train_gate SOAR build.
+simulations/railroad-crossing — live SML harness for the parameterised Train_gate SOAR build.
 
 Runs train / controller / gate in one Soar kernel and wires their io-links the way
 the PRISM model composes its modules:
@@ -23,7 +23,7 @@ The two durations are injected on the input-links, exactly as PRISM's -const doe
     train  ^io.input-link.travel-delay
     gate   ^io.input-link.mechanical-delay
 
-Nothing about the SOAR is modified — Train_gate_param already reads both durations
+Nothing about the SOAR is modified — models/railroad-crossing already reads both durations
 from its input-link and already writes both messages to its output-link.
 
 Reference bridge: D:\\Rajarshi\\Courses\\MBSE\\Multi-agent Train_gate\\env\\environment.py
@@ -42,7 +42,7 @@ import os
 import sys
 import re
 
-# SOAR SML runtime, same as models/Sim_exp. Not shipped with this repo — point SOAR_BIN
+# SOAR SML runtime, same as simulations/attention. Not shipped with this repo — point SOAR_BIN
 # at a local install containing Python_sml_ClientInterface and its DLLs.
 _SOAR_BIN = os.environ.get(
     "SOAR_BIN", r"D:\Rajarshi\Courses\MBSE\Multi-agent Train_gate\SOAR\bin")
@@ -57,7 +57,7 @@ import Python_sml_ClientInterface as sml  # noqa: E402
 
 # Resolved relative to this file so a copied-out tree tests ITS OWN agents.
 _AGENTS = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                       os.pardir, "Train_gate_param")
+                       os.pardir, os.pardir, "models", "railroad-crossing")
 
 CROSSING = "in"       # train position that is dangerous
 GATE_DOWN = "down"    # the only gate position that makes it safe

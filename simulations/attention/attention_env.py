@@ -1,5 +1,5 @@
 """
-Sim_exp — live SML harness for the ICS attention 3-agent SOAR build.
+simulations/attention — live SML harness for the ICS attention 3-agent SOAR build.
 
 Runs the three agents (environment, scenario, mission) in one Soar kernel and
 wires their io-links:
@@ -54,7 +54,7 @@ import Python_sml_ClientInterface as sml  # noqa: E402
 # Our 3-agent SOAR build (each agent loads its own load.soar). Resolved relative to
 # this file so a copied-out tree tests ITS OWN agents, not another checkout's.
 _AGENTS = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                       os.pardir, "ICS_SOAR-attention-3agent")
+                       os.pardir, os.pardir, "models", "attention")
 
 N_PEOPLE = 20                       # crowd size, ids 0..19
 _TERMINAL = {"Complete", "Deadline", "Not-Tagged"}
